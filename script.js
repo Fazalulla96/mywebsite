@@ -79,7 +79,7 @@ function resetTerminal() {
 
 appendTerminalLine();
 
-// Scroll reveal
+// Scroll reveal with safe fallback
 const revealElements = document.querySelectorAll(".reveal");
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -91,6 +91,146 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 
 revealElements.forEach(el => observer.observe(el));
+
+// Safe fallback: ensure no reveal items are stuck invisible after 1.5s
+setTimeout(() => {
+  revealElements.forEach(el => {
+    if (!el.classList.contains("active")) {
+      el.classList.add("active");
+    }
+  });
+}, 1500);
+
+// Work Filters
+const filterBtns = document.querySelectorAll(".filter-btn");
+const workCards = document.querySelectorAll(".work-card");
+
+filterBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach(b => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+
+    const filter = btn.getAttribute("data-filter");
+    workCards.forEach(card => {
+      const category = card.getAttribute("data-category");
+      if (filter === "all" || category === filter) {
+        card.style.display = "block";
+        setTimeout(() => card.classList.add("active"), 50);
+      } else {
+        card.style.display = "none";
+      }
+    });
+  });
+});
+
+// Case-Study Modal / Drawer
+const modalBackdrop = document.getElementById("modal-backdrop");
+const modalDialog = document.querySelector(".modal-dialog");
+const modalCloseBtn = document.getElementById("modal-close");
+const modalTitle = document.getElementById("modal-title");
+const modalBody = document.getElementById("modal-body");
+let lastFocusedElement = null;
+
+document.querySelectorAll(".details-trigger").forEach(trigger => {
+  trigger.addEventListener("click", (e) => {
+    const card = e.target.closest(".work-card");
+    if (!card) return;
+
+    lastFocusedElement = document.activeElement;
+    const title = card.getAttribute("data-title") || card.querySelector("h3").textContent;
+    const problem = card.getAttribute("data-problem") || "Details coming soon.";
+    const approach = card.getAttribute("data-approach") || "Architecture details coming soon.";
+    const impact = card.getAttribute("data-impact") || "Measurable impact details coming soon.";
+    const tradeoffs = card.getAttribute("data-tradeoffs") || "Tradeoffs and risk mitigation strategies coming soon.";
+
+    modalTitle.textContent = title;
+    modalBody.innerHTML = `
+      <div class="case-section">
+        <h4>Problem</h4>
+        <p>${problem}</p>
+      </div>
+      <div class="case-section">
+        <h4>Architecture / Approach</h4>
+        <p>${approach}</p>
+      </div>
+      <div class="case-section">
+        <h4>Measurable Impact</h4>
+        <p>${impact}</p>
+      </div>
+      <div class="case-section">
+        <h4>Tradeoffs &amp; Risks</h4>
+        <p>${tradeoffs}</p>
+      </div>
+    `;
+
+    modalBackdrop.classList.add("open");
+    modalBackdrop.setAttribute("aria-hidden", "false");
+    modalDialog.focus();
+    document.body.style.overflow = "hidden";
+  });
+});
+
+function closeModal() {
+  modalBackdrop.classList.remove("open");
+  modalBackdrop.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  if (lastFocusedElement) {
+    lastFocusedElement.focus();
+  }
+}
+
+modalCloseBtn.addEventListener("click", closeModal);
+modalBackdrop.addEventListener("click", (e) => {
+  if (e.target === modalBackdrop) {
+    closeModal();
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modalBackdrop.classList.contains("open")) {
+    closeModal();
+  }
+});
+
+// Copy email button with feedback
+const copyEmailBtn = document.getElementById("copy-email-btn");
+const copyFeedback = document.getElementById("copy-feedback");
+
+if (copyEmailBtn) {
+  copyEmailBtn.addEventListener("click", async () => {
+    const email = "fazalulla96@gmail.com";
+    try {
+      await navigator.clipboard.writeText(email);
+      copyFeedback.textContent = "Email address copied to clipboard!";
+      copyEmailBtn.textContent = "Copied!";
+      setTimeout(() => {
+        copyEmailBtn.textContent = "Copy email";
+        copyFeedback.textContent = "";
+      }, 3000);
+    } catch (err) {
+      // Fallback
+      const textarea = document.createElement("textarea");
+      textarea.value = email;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        copyFeedback.textContent = "Email address copied to clipboard!";
+        copyEmailBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyEmailBtn.textContent = "Copy email";
+          copyFeedback.textContent = "";
+        }, 3000);
+      } catch (e) {
+        copyFeedback.textContent = "Failed to copy email.";
+      }
+      document.body.removeChild(textarea);
+    }
+  });
+}
 
 // Mobile nav toggle
 const navToggle = document.getElementById("nav-toggle");

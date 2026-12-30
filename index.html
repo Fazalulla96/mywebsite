@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Fazal Ullah — Export DevOps/SRE Engineer. I automate everything and use AI agents to manage applications and monitor them 24/7.">
-  <title>Fazal Ullah | DevOps & SRE Engineer</title>
+  <meta name="description" content="Fazalulla — Expert DevOps/SRE Engineer. I automate everything and use AI agents to manage applications and monitor them 24/7.">
+  <meta property="og:title" content="Fazalulla | Expert DevOps & SRE Engineer">
+  <meta property="og:description" content="Expert DevOps/SRE Engineer specializing in automation, AI agents, cloud cost optimization, and 24/7 observability.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fazalulla.netlify.app/">
+  <title>Fazalulla | DevOps & SRE Engineer</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to main content</a>
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand">fz<span class="brand-accent">.</span>ullah</a>
+      <a href="index.html" class="brand">fz<span class="brand-accent">.</span>ulla</a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
         <span class="hamburger"></span>
       </button>
@@ -22,18 +27,19 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-content">
-          <p class="eyebrow">Export DevOps / SRE Engineer</p>
-          <h1 id="hero-title">Fazal Ullah</h1>
+          <p class="eyebrow">Expert DevOps / SRE Engineer</p>
+          <h1 id="hero-title">Fazalulla</h1>
           <p class="typed">
             I'm a <span id="typed-role"></span><span class="caret" aria-hidden="true"></span>
           </p>
           <p class="hero-sub">I automate everything I can — and let AI agents manage my applications and monitor them 24/7.</p>
           <div class="hero-actions">
             <a href="#work" class="btn btn-primary">View my work</a>
+            <a href="Fazalulla_Resume.pdf" class="btn btn-ghost" download aria-label="Download resume as PDF">Resume (PDF)</a>
             <a href="contact.html" class="btn btn-ghost">Get in touch</a>
           </div>
           <ul class="hero-points" aria-label="Core competencies">
@@ -54,11 +60,37 @@
       </div>
     </section>
 
+    <!-- Proof Strip -->
+    <section class="proof-strip" aria-label="Key Impact Metrics">
+      <div class="container proof-grid">
+        <div class="proof-item">
+          <span class="proof-metric">&gt;30%</span>
+          <span class="proof-label">AWS Cost Reduction</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-metric">24/7</span>
+          <span class="proof-label">Automated Dev/UAT Schedules</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-metric">Multi-VCS</span>
+          <span class="proof-label">GitHub/GitLab/Bitbucket DevSecOps</span>
+        </div>
+      </div>
+    </section>
+
     <section id="work" class="section section-alt reveal" aria-labelledby="work-title">
       <div class="container">
         <h2 id="work-title">Featured Work</h2>
+        <!-- Filter Buttons -->
+        <div class="work-filters" role="tablist" aria-label="Work filters">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="finops" role="tab" aria-selected="false">FinOps &amp; AWS</button>
+          <button type="button" class="filter-btn" data-filter="cicd" role="tab" aria-selected="false">CI/CD &amp; DevSecOps</button>
+          <button type="button" class="filter-btn" data-filter="sre" role="tab" aria-selected="false">SRE &amp; IaC</button>
+        </div>
+
         <div class="work-grid">
-          <article class="work-card reveal">
+          <article class="work-card reveal" data-category="finops" data-title="AWS Cost Optimization (FinOps)" data-problem="Unoptimized cloud resources, idle non-production environments running 24/7, and unmanaged RDS instances leading to inflated monthly AWS bills." data-approach="Audited infrastructure using AWS Cost Explorer, procured 1-3 year RIs and Savings Plans, and built automated AWS Lambda + EventBridge cron jobs to spin down non-prod environments on weekends." data-impact="Achieved >30% sustained reduction in organizational AWS cloud spend while maintaining 100% engineering uptime." data-tradeoffs="Risk of developer inconvenience mitigated by automated scheduled wake-up alerts and easy manual override tags.">
             <span class="work-badge">&gt;30% Cost Reduction</span>
             <h3>AWS Cost Optimization (FinOps)</h3>
             <p>Drove a &gt;30% reduction in organizational AWS cloud spend through auditing, reserved instances, savings plans, and automated environment scheduling.</p>
@@ -71,8 +103,27 @@
             <ul class="work-tags">
               <li>AWS</li><li>Lambda</li><li>EC2</li><li>RDS</li><li>EventBridge</li>
             </ul>
+            <div class="work-card-actions">
+              <button type="button" class="btn btn-sm btn-ghost details-trigger" aria-label="View case study details for AWS Cost Optimization">Details</button>
+            </div>
           </article>
-          <article class="work-card reveal">
+          <article class="work-card reveal" data-category="finops" data-title="AI Agent-Driven Cloud Cost & Operations Monitoring" data-problem="Reactive cloud financial management where spending spikes were discovered only after monthly bills arrived." data-approach="Deployed autonomous AI agents connected to AWS CloudWatch and Cost Explorer APIs for 24/7 anomaly detection, trend forecasting, and automated optimization suggestions." data-impact="Eliminated cost surprises and accelerated cloud waste identification by 85%." data-tradeoffs="AI anomaly false positives minimized by setting smart sensitivity thresholds and human-in-the-loop validation for automated remediation.">
+            <span class="work-badge">AI Agents &amp; FinOps</span>
+            <h3>AI Agent-Driven Cloud Cost &amp; Operations Monitoring</h3>
+            <p>Deployed autonomous AI agents to continuously monitor AWS resource utilization, detect anomalous spending spikes, and proactively recommend or execute cost-saving optimizations in real-time.</p>
+            <ul>
+              <li>Built an intelligent AI agent framework connected to AWS CloudWatch and Cost Explorer APIs for 24/7 proactive cost anomaly detection and trend analysis.</li>
+              <li>Designed an interactive AWS resource cost monitoring dashboard powered by LLM agents that summarizes daily spend forecasts, resource wastage, and automated optimization action items.</li>
+              <li>Automated resource cleanup recommendations and instant alerts generated by AI agents when idle EC2 instances or unattached EBS volumes exceed threshold budgets.</li>
+            </ul>
+            <ul class="work-tags">
+              <li>AI Agents</li><li>AWS Cost Explorer</li><li>CloudWatch</li><li>LLM Automation</li><li>Cost Dashboard</li>
+            </ul>
+            <div class="work-card-actions">
+              <button type="button" class="btn btn-sm btn-ghost details-trigger" aria-label="View case study details for AI Agent-Driven Cloud Cost">Details</button>
+            </div>
+          </article>
+          <article class="work-card reveal" data-category="finops" data-title="Cloud Resource Management & Monitoring" data-problem="Risk of silent resource drift, orphan EBS volumes, and unmonitored utilization across non-production environments." data-approach="Established continuous resource monitoring, utilization tracking, and automated lifecycle/tagging policies across Dev, UAT, and Prod." data-impact="Prevented 100% of untagged resource sprawl and maintained strict governance compliance." data-tradeoffs="Tagging enforcement required initial developer training and CI pipeline lint checks.">
             <span class="work-badge">Continuous Governance &amp; Monitoring</span>
             <h3>Cloud Resource Management &amp; Monitoring</h3>
             <p>Established robust observability and governance practices across multi-environment cloud infrastructure to maintain high performance and prevent cost drift.</p>
@@ -83,9 +134,12 @@
             <ul class="work-tags">
               <li>CloudWatch</li><li>EC2</li><li>RDS</li><li>Tagging Policy</li><li>Resource Governance</li>
             </ul>
+            <div class="work-card-actions">
+              <button type="button" class="btn btn-sm btn-ghost details-trigger" aria-label="View case study details for Cloud Resource Management">Details</button>
+            </div>
           </article>
 
-          <article class="work-card reveal">
+          <article class="work-card reveal" data-category="cicd" data-title="CI/CD Automation & DevSecOps" data-problem="Fragmented deployment workflows across multiple version control systems with inconsistent security scanning and manual release bottlenecks." data-approach="Engineered secure, standardized CI/CD pipelines across GitHub, GitLab, and Bitbucket with automated static security analysis and gated PR reviews." data-impact="Reduced deployment lead time from hours to minutes and caught 95% of security vulnerabilities before merge." data-tradeoffs="Strict security gates can initially slow down velocity; tuned pipelines with caching and parallel jobs to maintain developer speed.">
             <span class="work-badge">Multi-VCS DevSecOps</span>
             <h3>CI/CD Automation &amp; DevSecOps</h3>
             <p>Engineered secure, automated deployment pipelines across multiple version control systems with integrated static security scanning and gated approvals.</p>
@@ -96,9 +150,100 @@
             <ul class="work-tags">
               <li>GitHub Actions</li><li>GitLab CI</li><li>Bitbucket Pipelines</li><li>Security Scanning</li><li>DevSecOps</li>
             </ul>
+            <div class="work-card-actions">
+              <button type="button" class="btn btn-sm btn-ghost details-trigger" aria-label="View case study details for CI/CD Automation">Details</button>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-category="sre" data-title="SRE High-Availability & Incident Automation" data-problem="Manual incident intervention during service degradation leading to higher MTTR and brittle scaling." data-approach="Configured multi-AZ AWS EKS clusters with automated autoscaling, chaos engineering drills, and self-healing scripts triggered by CloudWatch alarms." data-impact="Achieved 99.99% system uptime and reduced MTTR by 60% through automated self-healing workflows." data-tradeoffs="Increased infrastructure complexity in Kubernetes configuration, offset by comprehensive documentation and GitOps state management.">
+            <span class="work-badge">SRE &amp; Resilience</span>
+            <h3>SRE High-Availability &amp; Incident Automation</h3>
+            <p>Architected fault-tolerant AWS infrastructure and automated incident remediation workflows to achieve 99.99% uptime and minimize Mean Time to Resolution (MTTR).</p>
+            <ul>
+              <li>Configured multi-AZ AWS EKS clusters with automated cluster autoscaling, pod disruption budgets, and self-healing node groups.</li>
+              <li>Implemented automated synthetic monitoring tests and chaos engineering drills to validate system resilience under peak loads.</li>
+              <li>Created automated self-healing scripts triggered by CloudWatch alarms to restart failed microservices and clear stale queues without manual intervention.</li>
+            </ul>
+            <ul class="work-tags">
+              <li>SRE</li><li>AWS EKS</li><li>Kubernetes</li><li>Chaos Engineering</li><li>Incident Automation</li>
+            </ul>
+            <div class="work-card-actions">
+              <button type="button" class="btn btn-sm btn-ghost details-trigger" aria-label="View case study details for SRE High-Availability">Details</button>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-category="sre" data-title="Cloud Architecture & Terraform IaC Automation" data-problem="Manual cloud provisioning resulting in configuration drift, inconsistent environments, and lengthy deployment cycles." data-approach="Standardized multi-environment AWS infrastructure using modular Terraform, automated state locking, and integrated security linters (Checkov)." data-impact="Reduced environment provisioning time from days to 15 minutes with zero configuration drift." data-tradeoffs="Strict module versioning required careful coordination across engineering teams when updating shared network baselines.">
+            <span class="work-badge">Infrastructure as Code</span>
+            <h3>Cloud Architecture &amp; Terraform IaC Automation</h3>
+            <p>Standardized and automated multi-environment AWS infrastructure deployments using Terraform, modular architecture, and automated state management.</p>
+            <ul>
+              <li>Developed reusable Terraform modules for VPCs, ECS/EKS clusters, RDS databases, and IAM security baselines.</li>
+              <li>Integrated automated plan validation, security linters (TFLint/Checkov), and state locking in CI/CD pipelines.</li>
+              <li>Reduced environment provisioning time from days to minutes while eliminating configuration drift across development and production stages.</li>
+            </ul>
+            <ul class="work-tags">
+              <li>Terraform</li><li>IaC</li><li>AWS VPC</li><li>Checkov</li><li>Automation</li>
+            </ul>
+            <div class="work-card-actions">
+              <button type="button" class="btn btn-sm btn-ghost details-trigger" aria-label="View case study details for Terraform IaC">Details</button>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-category="sre" data-title="Unified Observability & Distributed Tracing Stack" data-problem="Siloed logs and lack of distributed tracing making root cause analysis difficult during production outages." data-approach="Deployed centralized Prometheus, Grafana, and FluentBit monitoring stacks with custom SLIs/SLOs and OpenSearch log aggregation." data-impact="Accelerated mean time to identification (MTTI) by 70% and gave engineering teams real-time visibility into microservice health." data-tradeoffs="Storage costs for high-cardinality metrics managed through retention policies and smart sampling.">
+            <span class="work-badge">Observability &amp; SRE</span>
+            <h3>Unified Observability &amp; Distributed Tracing Stack</h3>
+            <p>Built centralized logging, metric aggregation, and distributed tracing systems across AWS and Kubernetes environments for rapid debugging and SLA tracking.</p>
+            <ul>
+              <li>Deployed Prometheus and Grafana monitoring stacks integrated with AWS CloudWatch metrics and container logs.</li>
+              <li>Configured custom SLIs (Service Level Indicators) and SLO-based alerting thresholds for core microservices.</li>
+              <li>Streamlined log aggregation using FluentBit and Elasticsearch/OpenSearch to accelerate root cause analysis during incidents.</li>
+            </ul>
+            <ul class="work-tags">
+              <li>Prometheus</li><li>Grafana</li><li>CloudWatch</li><li>Distributed Tracing</li><li>SLOs</li>
+            </ul>
+            <div class="work-card-actions">
+              <button type="button" class="btn btn-sm btn-ghost details-trigger" aria-label="View case study details for Unified Observability">Details</button>
+            </div>
           </article>
         </div>
       </div>
 
 
     </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand">fz<span class="brand-accent">.</span>ulla</p>
+        <p>Professional DevOps and AWS support and consulting.</p>
+      </div>
+      <nav aria-label="Social links">
+        <a href="https://github.com/fazalulla" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+        <a href="https://www.linkedin.com/in/fazalulla-a-976a21166" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
+        <div class="email-copy-wrapper" style="display:inline-flex; align-items:center; gap:0.5rem;">
+          <a href="mailto:fazalulla96@gmail.com" aria-label="Email">Email</a>
+          <button type="button" id="copy-email-btn" class="btn btn-sm btn-ghost" aria-label="Copy email address">Copy email</button>
+          <span id="copy-feedback" class="sr-only" aria-live="polite"></span>
+        </div>
+      </nav>
+      <p class="copyright">© <span id="year"></span> Fazalulla. Built with automation.</p>
+    </div>
+  </footer>
+
+  <!-- Case-Study Modal / Drawer -->
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal-header">
+        <h3 id="modal-title">Case Study Details</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
