@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fazal Ullah — Export DevOps/SRE Engineer. I automate everything and use AI agents to manage applications and monitor them 24/7.">
+  <title>Fazal Ullah | DevOps & SRE Engineer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">fz<span class="brand-accent">.</span>ullah</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="nav-links" id="nav-links" role="navigation">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Export DevOps / SRE Engineer</p>
+          <h1 id="hero-title">Fazal Ullah</h1>
+          <p class="typed">
+            I'm a <span id="typed-role"></span><span class="caret" aria-hidden="true"></span>
+          </p>
+          <p class="hero-sub">I automate everything I can — and let AI agents manage my applications and monitor them 24/7.</p>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">View my work</a>
+            <a href="contact.html" class="btn btn-ghost">Get in touch</a>
+          </div>
+          <ul class="hero-points" aria-label="Core competencies">
+            <li><span class="icon">⚙</span> Automation-first mindset</li>
+            <li><span class="icon">🤖</span> AI agents for ops</li>
+            <li><span class="icon">📊</span> 24/7 observability</li>
+          </ul>
+        </div>
+        <div class="terminal" aria-hidden="true" role="img" aria-label="Terminal demo showing automated deployment">
+          <div class="terminal-bar">
+            <span class="dot red" aria-hidden="true"></span>
+            <span class="dot yellow" aria-hidden="true"></span>
+            <span class="dot green" aria-hidden="true"></span>
+            <span class="terminal-title">agent@prod: ~</span>
+          </div>
+          <div class="terminal-body" id="terminal"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section section-alt reveal" aria-labelledby="work-title">
+      <div class="container">
+        <h2 id="work-title">Featured Work</h2>
+        <div class="work-grid">
+          <article class="work-card reveal">
+            <span class="work-badge">&gt;30% Cost Reduction</span>
+            <h3>AWS Cost Optimization (FinOps)</h3>
+            <p>Drove a &gt;30% reduction in organizational AWS cloud spend through auditing, reserved instances, savings plans, and automated environment scheduling.</p>
+            <ul>
+              <li>Audited cloud infrastructure to identify, downsize, or terminate unused and overprovisioned AWS resources.</li>
+              <li>Analyzed RDS utilization and procured 1-to-3-year Reserved Instances (RIs) to lock in long-term database savings.</li>
+              <li>Implemented EC2 Savings Plans aligned with baseline compute workloads to lower compute rates.</li>
+              <li>Built automated AWS Lambda functions triggered by cron schedules (EventBridge) to stop and start Dev and UAT environments during non-working hours and weekends.</li>
+            </ul>
+            <ul class="work-tags">
+              <li>AWS</li><li>Lambda</li><li>EC2</li><li>RDS</li><li>EventBridge</li>
+            </ul>
+          </article>
+          <article class="work-card reveal">
+            <span class="work-badge">Continuous Governance &amp; Monitoring</span>
+            <h3>Cloud Resource Management &amp; Monitoring</h3>
+            <p>Established robust observability and governance practices across multi-environment cloud infrastructure to maintain high performance and prevent cost drift.</p>
+            <ul>
+              <li>Set up continuous resource monitoring and utilization tracking across EC2, RDS, and non-production environments to prevent cost drift and maintain performance.</li>
+              <li>Standardized environment lifecycle policies and tagging hygiene across Dev, UAT, and Production workloads.</li>
+            </ul>
+            <ul class="work-tags">
+              <li>CloudWatch</li><li>EC2</li><li>RDS</li><li>Tagging Policy</li><li>Resource Governance</li>
+            </ul>
+          </article>
+
+          <article class="work-card reveal">
+            <span class="work-badge">Multi-VCS DevSecOps</span>
+            <h3>CI/CD Automation &amp; DevSecOps</h3>
+            <p>Engineered secure, automated deployment pipelines across multiple version control systems with integrated static security scanning and gated approvals.</p>
+            <ul>
+              <li>Designed and automated end-to-end CI/CD pipelines across GitHub, GitLab, and Bitbucket repositories for reliable, repeatable deployments.</li>
+              <li>Integrated automated code review gates and static security/vulnerability scanning directly into pull requests to catch issues before production release.</li>
+            </ul>
+            <ul class="work-tags">
+              <li>GitHub Actions</li><li>GitLab CI</li><li>Bitbucket Pipelines</li><li>Security Scanning</li><li>DevSecOps</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+
+    </section>
